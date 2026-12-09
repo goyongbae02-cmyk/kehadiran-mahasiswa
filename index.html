@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Presensi">
+
+    <title>Presensi Mahasiswa</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="app-icon">📋</div>
+        <h1>Presensi Mahasiswa</h1>
+        <p>Sistem Pencatatan Kehadiran Mahasiswa</p>
+    </header>
+
+    <main>
+
+        <!-- TAMBAH MAHASISWA -->
+        <section class="card">
+
+            <h2>👨‍🎓 Tambah Mahasiswa</h2>
+
+            <form id="studentForm">
+
+                <input type="text" id="nim"
+                    placeholder="Masukkan NIM" required>
+
+                <input type="text" id="nama"
+                    placeholder="Nama Mahasiswa" required>
+
+                <input type="text" id="kelas"
+                    placeholder="Kelas" required>
+
+                <button type="submit" class="primary-btn">
+                    + Tambah Mahasiswa
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- INPUT PRESENSI -->
+        <section class="card">
+
+            <h2>📝 Input Presensi</h2>
+
+            <label for="tanggal">Tanggal Presensi</label>
+
+            <input type="date" id="tanggal">
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>NIM</th>
+                            <th>Nama</th>
+                            <th>Kelas</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentList"></tbody>
+                </table>
+
+            </div>
+
+            <button id="saveAttendance" class="success-btn">
+                💾 Simpan Presensi
+            </button>
+
+        </section>
+
+        <!-- REKAP -->
+        <section class="card">
+
+            <h2>📊 Rekap Kehadiran</h2>
+
+            <div class="summary">
+
+                <div class="summary-box">
+                    <h3 id="totalStudent">0</h3>
+                    <p>Mahasiswa</p>
+                </div>
+
+                <div class="summary-box hadir">
+                    <h3 id="totalHadir">0</h3>
+                    <p>Hadir</p>
+                </div>
+
+                <div class="summary-box izin">
+                    <h3 id="totalIzin">0</h3>
+                    <p>Izin</p>
+                </div>
+
+                <div class="summary-box sakit">
+                    <h3 id="totalSakit">0</h3>
+                    <p>Sakit</p>
+                </div>
+
+                <div class="summary-box alpha">
+                    <h3 id="totalAlpha">0</h3>
+                    <p>Alpha</p>
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>NIM</th>
+                            <th>Nama</th>
+                            <th>Hadir</th>
+                            <th>Izin</th>
+                            <th>Sakit</th>
+                            <th>Alpha</th>
+                            <th>Persentase</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recapList"></tbody>
+                </table>
+
+            </div>
+
+            <button id="exportBtn" class="export-btn">
+                📥 Download Rekap CSV
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Presensi Mahasiswa © 2026</p>
+        <p>Aplikasi Pencatatan Kehadiran</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+        .catch(error => console.error("Service Worker:", error));
+    });
+}
+</script>
+
+</body>
+</html>

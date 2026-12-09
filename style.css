@@ -1,0 +1,225 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    background: linear-gradient(135deg, #2563eb, #6366f1);
+    color: white;
+    padding: 30px 15px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.app-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 14px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #00000010;
+}
+
+.card h2 {
+    margin-bottom: 20px;
+    color: #2563eb;
+    font-size: 20px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 14px;
+    background: white;
+    color: #1e293b;
+}
+
+button {
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+.primary-btn {
+    background: #2563eb;
+    grid-column: 1 / -1;
+}
+
+.success-btn {
+    background: #16a34a;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.export-btn {
+    background: #0f766e;
+    margin-top: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+#tanggal {
+    max-width: 260px;
+    margin-bottom: 15px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 14px;
+}
+
+th {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+td select {
+    min-width: 100px;
+}
+
+.delete-btn {
+    background: #dc2626;
+    padding: 8px 12px;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.summary-box {
+    padding: 20px 10px;
+    text-align: center;
+    border-radius: 12px;
+    background: #eff6ff;
+}
+
+.summary-box h3 {
+    font-size: 25px;
+    margin-bottom: 5px;
+    color: #2563eb;
+}
+
+.summary-box p {
+    font-size: 13px;
+}
+
+.hadir {
+    background: #dcfce7;
+}
+
+.hadir h3 {
+    color: #16a34a;
+}
+
+.izin {
+    background: #fef3c7;
+}
+
+.izin h3 {
+    color: #d97706;
+}
+
+.sakit {
+    background: #dbeafe;
+}
+
+.sakit h3 {
+    color: #2563eb;
+}
+
+.alpha {
+    background: #fee2e2;
+}
+
+.alpha h3 {
+    color: #dc2626;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+@media (max-width: 800px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+}
